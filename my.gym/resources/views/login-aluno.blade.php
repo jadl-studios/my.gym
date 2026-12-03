@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="login-aluno.css">
+    <link rel="stylesheet" href="{{ asset('css/login-aluno.css') }}">
     <title>Login Aluno - my.gym</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 <body>
     <header>
-        <img class="logo" src="{{ asset('logo.png') }}" alt="my.gym">
-        <img class="selo" src="{{ asset('bandeira-brasil.png') }}" alt="">
+        <img class="logo" src="{{ asset('imagens/login-aluno/logo.png') }}" alt="my.gym">
+        <img class="selo" src="{{ asset('imagens/login-aluno/bandeira-brasil.png') }}" alt="Bandeira do Brasil">
     </header>
 
     <main>
@@ -32,6 +31,10 @@
                        autocomplete="current-password" required>
 
                 @error('email')
+                    <span class="erro">{{ $message }}</span>
+                @enderror
+
+                @error('password')
                     <span class="erro">{{ $message }}</span>
                 @enderror
 

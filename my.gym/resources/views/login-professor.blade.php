@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="login-professor.blade.css">
+    <link rel="stylesheet" href="{{ asset('css/login-professor.css') }}">
     <title>My.GYM</title>
 </head>
 <body>
@@ -17,7 +17,11 @@
     <input type="password" id="password" name="password" required>
 
     @error('email')
-        <p style="color: red;">{{ $mensagem }}</p>
+        <span class="erro">{{ $message }}</span>
+    @enderror
+
+    @error('password')
+        <span class="erro">{{ $message }}</span>
     @enderror
 
     <button type="submit">Entrar</button>

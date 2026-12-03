@@ -19,9 +19,9 @@ class LoginAlunoController extends Controller
             'password' => ['required'],
         ]);
 
-        if ($request->email === 'aluno@mygym.com' && $request->password === '123456') {
+        if ($request->email === 'cristianoronaldo@email.com' && $request->password === '123456') {
             $request->session()->put('usuario_logado', [
-                'nome' => 'Aluno Teste',
+                'nome' => 'Cristiano Ronaldo',
                 'tipo' => 'aluno',
             ]);
             return redirect()->route('area.aluno');

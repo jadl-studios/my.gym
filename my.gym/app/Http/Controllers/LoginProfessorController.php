@@ -19,7 +19,7 @@ class LoginProfessorController extends Controller
             'password' => ['required'],
         ]);
 
-        if ($request->email === 'pauloskaf@mygym.com' && $request->password === '123456') {
+        if ($request->email === 'pauloskaf@email.com' && $request->password === '123456') {
             $request->session()->put('usuario_logado', [
                 'nome' => 'Paulo Skaf',
                 'tipo' => 'professor',
