@@ -8,7 +8,7 @@ class ModalidadeController extends Controller
 {
     public function index()
 {
-    if(session('usuario_logado.tipo') !== 'aluno'){
+    if(in_array(session('usuario_logado.tipo'), ['aluno', 'professor'])){
         return redirect()->route('login.aluno');
     }
     

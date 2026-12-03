@@ -8,6 +8,19 @@
     <title>Área do Aluno - my.gym</title>
 </head>
 <body>
+    <header>    
+    <a href="{{ route('mensalidade') }}">
+     <button type="submit">Mensalidades</button>
+    </a>
+
+    <a href="{{ route('modalidade') }}">
+     <button type="submit">Modalidades</button>
+    </a>
+
+        <a href="{{ route('home') }}">
+     <button type="submit">Home</button>
+    </a>
+</header>
 
     <h1>Bem-vindo, {{ session('usuario_logado.nome') }}</h1>
     

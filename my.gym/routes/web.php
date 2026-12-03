@@ -10,6 +10,8 @@ use App\Http\Controllers\AgendamentoController;
 use App\Http\Controllers\MensalidadeController;
 use App\Http\Controllers\ModalidadeController;
 use App\Http\Controllers\PlanoController;
+use App\Http\Controllers\AlunoController;
+use App\Http\Controllers\ProfessorController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -40,3 +42,7 @@ Route::get('/modalidade', [ModalidadeController::class, 'index'])->name('modalid
 
 
 Route::get('/plano', [PlanoController::class, 'index'])->name('plano');  
+
+Route::post('/aluno', [AlunoController::class, 'index'])->name('aluno');
+
+Route::post('/professor', [ProfessorController::class, 'index'])->name('professor');

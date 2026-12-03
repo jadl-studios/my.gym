@@ -7,6 +7,10 @@
     <title>Document</title>
 </head>
 <body>
-    
+    @foreach ($modalidade as $modalidade)
+        <h2>{{ $modalidade['modalidade'] }}</h2>
+        <p>{{ $modalidade['professor'] }}</p>
+        <p>{{ $modalidade['horário'] }}</p>
+    @endforeach
 </body>
 </html>

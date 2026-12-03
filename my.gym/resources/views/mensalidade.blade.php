@@ -7,6 +7,11 @@
     <title>Document</title>
 </head>
 <body>
-    
+    @foreach ($mensalidade as $mensalidade)
+        <h2>{{ $mensalidade['aluno'] }}</h2>
+        <p>{{ $mensalidade['plano'] }}</p>
+        <p>{{ $mensalidade['vencimento'] }}</p>
+        <p>{{ $mensalidade['status'] }}</p>
+    @endforeach
 </body>
 </html>

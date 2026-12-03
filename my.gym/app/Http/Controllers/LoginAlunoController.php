@@ -34,7 +34,8 @@ class LoginAlunoController extends Controller
 
     public function logout(Request $request)
     {
-        $request->session()->forget('usuario_logado');
+        $request->session()->invalidate('usuario_logado');
+        $request->session()->regenerateToken();
         return redirect()->route('home');
     }
 }

@@ -7,13 +7,10 @@
     <title>Document</title>
 </head>
 <body>
-    @foreach ($planos as $plano)
-        <div class="plano">
-            <h2>{{ $plano->nome }}</h2>
-            <p>{{ $plano->preco }}</p>
-            <p>Duração: {{ $plano->duracao }}</p>
-            <p>Descrição: {{ $plano->descricao }}</p>
-        </div>
+    @foreach ($plano as $plano)
+        <h2>{{ $plano['tipo'] }}</h2>
+        <p>{{ $plano['preco'] }}</p>
+        <p>{{ $plano['inclui'] }}</p>
     @endforeach
 
 </body>

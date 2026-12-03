@@ -7,9 +7,6 @@ class PlanoController extends Controller
 {
     public function index()
 {
-    if(session('usuario_logado.tipo') !== 'aluno'){
-        return redirect()->route('login.aluno');
-    }
     
     $plano = [
         ['tipo' => 'starter', 'preco' => 'R$ 79,90', 'inclui' => 'Acesso aos equipamentos, 1 modalidade por dia'],
