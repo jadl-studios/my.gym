@@ -9,12 +9,17 @@
 </head>
 <body>
     <header>
-        <img src="/workspaces/my.gym/my.gym/public/imagens/home/Logo.png" alt="Logo" width="250" height="400">
-        <button type="submit">Planos</button> <button type="submit">Sobre</button> <button type="submit">Contato</button> 
+        <img src="{{ asset('imagens/home/Logo.png') }}" alt="Logo" width="250" height="400">
         
-     <button type="submit">Login</button>
-     </form>
-     <br> <br>
+    <a href="{{ route('login.aluno') }}">
+     <button type="submit">Login Aluno</button>
+    </a>
+
+    <a href="{{ route('login.professor') }}">
+     <button type="submit">Login Professor</button>
+    </a>
+
+    <br> <br>
     </header>
 
   <main>
