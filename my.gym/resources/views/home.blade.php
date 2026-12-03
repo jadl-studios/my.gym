@@ -9,47 +9,48 @@
 </head>
 <body>
     <header>
-        <img src="Logo.png" alt="Descrição da imagem" width="250" height="400">
+        <img src="/workspaces/my.gym/my.gym/public/imagens/home/Logo.png" alt="Logo" width="250" height="400">
         <button type="submit">Planos</button> <button type="submit">Sobre</button> <button type="submit">Contato</button> 
         
      <button type="submit">Login</button>
      </form>
+     <br> <br>
     </header>
 
   <main>
-        <img src="image 1.jpg" alt="Descrição da imagem" width="400" height="300">
+    <img src="/workspaces/my.gym/my.gym/public/imagens/home/image 1.png" alt="Logo" width="250" height="400">
         <h1><strong>Sua saúde guiada por quem entende de verdade.</strong></h1>
-     <form action="login-aluno" method="get">
+     <a href="{{ route('login.aluno') }}">
          <button type="submit">Quero saber mais!</button>
-     </form>
+     </a>
 
         <h2><strong>O treino é só o primeiro passo.</strong></h2>
         <p>Na my.gym, você tem tudo para cuidar do seu bem-estar e ficar bem por inteiro.</p>
 
-        <img src="caminho/da/image 2.jpg" alt="Descrição da imagem" width="400" height="300">
+        <img src="/workspaces/my.gym/my.gym/public/imagens/home/image 2.png" alt="foto pessoa 1" width="400" height="300">
         <p><strong>o ego na recepção, traga apenas a vontade</strong></p>
         <p>Nossa infraestrutura magnifica</p>
-        <form action="login-aluno" method="get">
-         <button type="submit"> __> </button>
-     </form>
+        <a href="{{ route('login.aluno') }}">
+            <button type="submit"> __> </button>
+        </a>
 
-        <img src="caminho/da/image 3.jpg" alt="Descrição da imagem" width="400" height="300">
+        <img src="/workspaces/my.gym/my.gym/public/imagens/home/image 3.png" alt="foto pessoa 2" width="400" height="300">
         <p><strong>Resultados não ligam para a sua falta de tempo</strong></p>
         <p>Acompanhamento personalizado</p>
-        <form action="login-aluno" method="get">
-         <button type="submit"> __> </button>
-     </form>
+        <a href="{{ route('login.aluno') }}">
+            <button type="submit"> __> </button>
+        </a>
 
-        <img src="caminho/da/image 4.jpg" alt="Descrição da imagem" width="400" height="300">
+        <img src="/workspaces/my.gym/my.gym/public/imagens/home/image 4.png" alt="foto pessoa 3" width="400" height="300">
         <p><strong>Para quem gosta de quebrar limites</strong></p>
         <p>Sem treino “fofo, para de ser preguiçoso”</p>
-        <form action="login-aluno" method="get">
-         <button type="submit"> __> </button>
-     </form>
+        <a href="{{ route('login.aluno') }}">
+            <button type="submit"> __> </button>
+        </a>
 
-        <form action="login-aluno" method="get">
-         <button type="submit">Quero saber mais!</button>
-        </form>
+        <a href="{{ route('login.aluno') }}">
+            <button type="submit">Quero saber mais!</button>
+        </a>
     </main>
 
     <footer>
@@ -57,7 +58,7 @@
         <button type="button" class="social-button Instagram" aria-label="pagina do Instagram">Instagram</button>
      <button type="button" class="social-button GitHub" aria-label=" contato GitHub">GitHub</button>
      <button type="button" class="social-button whatsapp" aria-label=" contato whatsapp">whatsapp</button>
-        <img src="Logo 2.png" alt="Descrição da imagem" width="400" height="300"> <p> ©™ Todos os direitos reservados.</p>
+        <img src="/workspaces/my.gym/my.gym/public/imagens/home/Logo 2.png" alt="foto 3" width="400" height="300"> <p> ©™ Todos os direitos reservados.</p>
 
     </footer>
 
