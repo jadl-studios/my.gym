@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="pt BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login do Aluno - my.gym</title>
+    <title>Login Aluno - my.gym</title>
     <link rel="stylesheet" href="{{ asset('css/login.css') }}">
-
 </head>
 <body>
-    <form action="{{ route('login.aluno.post') }}" method="POST">
-    @csrf
+    <header>
+        <img src="{{ asset('img/login-aluno/logo.png') }}" alt="my.gym">
+    </header>
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+    <main>
+        <section class="card">
+            <h1>Boas-vindas ao Espaço do Cliente</h1>
+            <p>Use seu documento de acesso para gerenciar a sua conta!</p>
 
-    <label for="password">Senha</label>
-    <input type="password" id="password" name="password" required>
+            <form method="POST" action="{{ route('login.aluno.post') }}">
+                @csrf
 
-    @error('email')
-        <p style="color: red;">{{ $mensagem = 'Erro: E-mail e/ou senha incorretos ou não cadastrados' }}</p>
-    @enderror
+                <input type="email" name="email" placeholder="EMAIL"
+                       value="{{ old('email') }}" required>
+                <input type="password" name="password" placeholder="Senha" required>
 
-    <button type="submit">Entrar</button>
-</form>
+                @error('email')
+                    <span class="erro">{{ $message }}</span>
+                @enderror
 
+                <button type="submit">Entrar</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

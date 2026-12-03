@@ -10,8 +10,8 @@
 <body>
     <header>
         <img src="Logo.png" alt="Descrição da imagem" width="250" height="400">
-        <p><strong>Planos</strong></p>  <p><strong>Sobre nós</strong></p>  <p><strong>Contato</strong></p>
-     <form action="login-aluno" method="get">
+        <button type="submit">Planos</button> <button type="submit">Sobre</button> <button type="submit">Contato</button> 
+        
      <button type="submit">Login</button>
      </form>
     </header>
