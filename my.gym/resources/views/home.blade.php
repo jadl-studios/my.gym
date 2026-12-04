@@ -12,13 +12,13 @@
     <header>
         <img src="{{ asset('imagens/home/Logo.png') }}" alt="Logo" width="250" height="400">
 
-    <a href="{{ route('aluno') }}">
+    <form href="{{ route('aluno') }}">
      <button type="submit">Cadastro Aluno</button>
-    </a>
+</form>
 
-    <a href="{{ route('professor') }}">
+    <form href="{{ route('professor') }}">
      <button type="submit">Cadastro Professor</button>
-    </a>
+    </form>
 
     <a href="{{ route('plano') }}">
      <button type="submit">Planos</button>

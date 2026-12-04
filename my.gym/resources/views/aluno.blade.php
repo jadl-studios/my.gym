@@ -7,6 +7,19 @@
     <title>Document</title>
 </head>
 <body>
+    
+    <form action="{{ route('login.professor.post') }}" method="POST">
+    @csrf
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Senha</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">Entrar</button>
+</form>
+
     @foreach ($aluno as $aluno)
         <h2>{{ $aluno['nome'] }}</h2>
         <p>{{ $aluno['plano'] }}</p>

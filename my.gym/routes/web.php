@@ -43,6 +43,6 @@ Route::get('/modalidade', [ModalidadeController::class, 'index'])->name('modalid
 
 Route::get('/plano', [PlanoController::class, 'index'])->name('plano');  
 
-Route::post('/aluno', [AlunoController::class, 'index'])->name('aluno');
+Route::post('/aluno', [AlunoController::class, 'index'])->name('aluno.post');
 
-Route::post('/professor', [ProfessorController::class, 'index'])->name('professor');
+Route::post('/professor', [ProfessorController::class, 'index'])->name('professor.post');

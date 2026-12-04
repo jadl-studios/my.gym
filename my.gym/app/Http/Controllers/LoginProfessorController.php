@@ -35,7 +35,7 @@ class LoginProfessorController extends Controller
 
     public function logout(Request $request)
     {
-        $request->session()->invalidate('usuario_logado');
+        $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->route('home');
     }
