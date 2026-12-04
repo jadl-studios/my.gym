@@ -1,28 +1,34 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/plano.css') }}">
-    <title>Document</title>
-</head>
-<body>
-<form action="{{ route('professor.post') }}" method="POST">
-    @csrf
+@extends('layouts.app')
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" required>
+@section('titulo', 'Professores - my.gym')
 
-    <label for="password">Senha</label>
-    <input type="password" id="password" name="password" required>
-    <button type="submit">Entrar</button>
-    
-</form>
-    @foreach ($professor as $professor)
-        <h2>{{ $professor['nome'] }}</h2>
-        <p>{{ $professor['cref'] }}</p>
-        <p>{{ $professor['modalidade'] }}</p>
-    @endforeach
+@section('conteudo')
+    <section class="secao estreita">
+        <h1 class="titulo">Professores</h1>
 
-</body>
-</html>
+        <table class="painel tabela">
+            <thead><tr><th>Nome</th><th>CREF</th><th>Modalidade</th></tr></thead>
+            <tbody>
+                @foreach ($professores as $professor)
+                    <tr>
+                        <td>{{ $professor['nome'] }}</td>
+                        <td>{{ $professor['cref'] }}</td>
+                        <td>{{ $professor['modalidade'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+        @if (session('usuario_logado.tipo') === 'professor')
+            <form class="painel formulario" method="POST" action="{{ route('professor.post') }}">
+                @csrf
+                <h2>Cadastrar professor</h2>
+                @include('partials.erros')
+                <input name="nome" placeholder="Nome" value="{{ old('nome') }}" required>
+                <input name="cref" placeholder="CREF" value="{{ old('cref') }}" required>
+                <input name="modalidade" placeholder="Modalidade" value="{{ old('modalidade') }}" required>
+                <button class="btn" type="submit">Cadastrar</button>
+            </form>
+        @endif
+    </section>
+@endsection

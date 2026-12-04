@@ -33,16 +33,18 @@ Route::get('/area-professor', [AreaProfessorController::class, 'index'])->name('
 
 
 Route::get('/agendamento', [AgendamentoController::class, 'index'])->name('agendamento');
-
+Route::post('/agendamento', [AgendamentoController::class, 'store'])->name('agendamento.post');
 
 Route::get('/mensalidade', [MensalidadeController::class, 'index'])->name('mensalidade');
-
+Route::post('/mensalidade', [MensalidadeController::class, 'store'])->name('mensalidade.post');
 
 Route::get('/modalidade', [ModalidadeController::class, 'index'])->name('modalidade');
+Route::post('/modalidade', [ModalidadeController::class, 'store'])->name('modalidade.post');
 
+Route::get('/plano', [PlanoController::class, 'index'])->name('plano');
 
-Route::get('/plano', [PlanoController::class, 'index'])->name('plano');  
+Route::get('/aluno', [AlunoController::class, 'index'])->name('aluno');
+Route::post('/aluno', [AlunoController::class, 'store'])->name('aluno.post');
 
-Route::post('/aluno', [AlunoController::class, 'index'])->name('aluno.post');
-
-Route::post('/professor', [ProfessorController::class, 'index'])->name('professor.post');
+Route::get('/professor', [ProfessorController::class, 'index'])->name('professor');
+Route::post('/professor', [ProfessorController::class, 'store'])->name('professor.post');

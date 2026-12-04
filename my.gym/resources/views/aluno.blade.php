@@ -1,30 +1,36 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/plano.css') }}">
-    <title>Document</title>
-</head>
-<body>
-    
-    <form action="{{ route('login.professor.post') }}" method="POST">
-    @csrf
+@extends('layouts.app')
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" required>
+@section('titulo', 'Alunos - my.gym')
 
-    <label for="password">Senha</label>
-    <input type="password" id="password" name="password" required>
+@section('conteudo')
+    <section class="secao estreita">
+        <h1 class="titulo">Alunos</h1>
 
-    <button type="submit">Entrar</button>
-</form>
+        <table class="painel tabela">
+            <thead><tr><th>Nome</th><th>Plano</th><th>Professor responsável</th></tr></thead>
+            <tbody>
+                @foreach ($alunos as $aluno)
+                    <tr>
+                        <td>{{ $aluno['nome'] }}</td>
+                        <td>{{ ucfirst($aluno['plano']) }}</td>
+                        <td>{{ $aluno['professor_responsavel'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
 
-    @foreach ($aluno as $aluno)
-        <h2>{{ $aluno['nome'] }}</h2>
-        <p>{{ $aluno['plano'] }}</p>
-        <p>{{ $aluno['professor responsável'] }}</p>
-    @endforeach
-
-</body>
-</html>
+        <form class="painel formulario" method="POST" action="{{ route('aluno.post') }}">
+            @csrf
+            <h2>Cadastrar aluno</h2>
+            @include('partials.erros')
+            <input name="nome" placeholder="Nome" value="{{ old('nome') }}" required>
+            <select name="plano" required>
+                <option value="starter">Starter</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+            <input name="professor_responsavel" placeholder="Professor responsável" value="{{ old('professor_responsavel', session('usuario_logado.nome')) }}" required>
+            <button class="btn" type="submit">Cadastrar</button>
+        </form>
+    </section>
+@endsection

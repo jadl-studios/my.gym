@@ -1,31 +1,23 @@
-<!DOCTYPE html>
-<html lang="pt BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/login-professor.css') }}">
-    <title>My.GYM</title>
-</head>
-<body>
-    <form action="{{ route('login.professor.post') }}" method="POST">
-    @csrf
+@extends('layouts.app')
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+@section('titulo', 'Login Professor - my.gym')
 
-    <label for="password">Senha</label>
-    <input type="password" id="password" name="password" required>
+@section('conteudo')
+    <section class="login" style="background-image: url('{{ asset('imagens/login-professor/image 8.png') }}')">
+        <div class="vidro">
+            <h1>Boas-vindas ao Espaço do Professor</h1>
+            <p>Use seu documento de acesso para gerenciar a sua conta!</p>
 
-    @error('email')
-        <span class="erro">{{ $message }}</span>
-    @enderror
+            <form method="POST" action="{{ route('login.professor.post') }}">
+                @csrf
+                <input type="email" name="email" placeholder="E-mail" aria-label="E-mail" value="{{ old('email') }}" required>
+                <input type="password" name="password" placeholder="Senha" aria-label="Senha" required>
 
-    @error('password')
-        <span class="erro">{{ $message }}</span>
-    @enderror
+                @error('email') <span class="erro">{{ $message }}</span> @enderror
+                @error('password') <span class="erro">{{ $message }}</span> @enderror
 
-    <button type="submit">Entrar</button>
-</form>
-
-</body>
-</html>
+                <button class="btn" type="submit">Entrar</button>
+            </form>
+        </div>
+    </section>
+@endsection

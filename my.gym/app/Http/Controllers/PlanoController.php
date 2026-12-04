@@ -14,5 +14,5 @@ class PlanoController extends Controller
         ['tipo' => 'advanced', 'preco' => 'R$ 159,90', 'inclui' => 'Acesso aos equipamentos, 3 modalidades por dia, 6 agendamentos de aulas (coletivas ou pessoais) por semana']
     
     ];
-    return view('plano', ['plano' => $plano]);}
+    return view('plano', ['planos' => $plano]);}
 }

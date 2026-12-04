@@ -1,49 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       <link rel="stylesheet" href="{{ asset('css/area-professor.css') }}">
+@extends('layouts.app')
 
-    <title>Área do Professor - my.gym</title>
-</head>
-<body>
-    
-    
-    <h1>Bem-vindo, {{ session('usuario_logado.nome') }}</h1>
-    <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Logo" width="400" height="300">
-    <br><br>
-     <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Foto do professor perfil" width="400" height="300">
-    <button type="submit">Alunos</button> <button type="submit">Mensalidades</button> <button type="submit">Modalidades</button> <button type="submit">Aulas</button>
+@section('titulo', 'Área do Professor - my.gym')
 
-    <h4><strong>Studio SENAIFit</strong></h4>
-     <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="foto do professor" width="400" height="300">
-    <p><strong>Modalidades:</strong></p>
-    <ul>
-        <p><li>Judô</li></p>
-     <p><li>Musculação</li></p>
-        <p><li>Jump</li></p>
-    </ul>
-    <h4><strong>Agendamentos</strong></h4>
-    <button type="submit">Conferir mensalidades</button>
-    <br><br>
-    <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Aluno 1" width="400" height="300">
-    <p>25/11/2026 - 16:00</p>
-    <p><strong>Treino de Braço - Miguel R.</strong></p>
-    <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Aluno 2" width="400" height="300">
-    <p>28/11/2026 - 14:00</p>
-    <p><strong>Treino de Perna - Claudia G.</strong></p>
-    <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Aluno 3" width="400" height="300">
-    <p>05/12/2026 - 09:30</p>
-    <p><strong>Judô - Michael V.</strong></p>
-    <img src="{{ asset('imagens/area-professor/image 1.png') }}" alt="Aluno 3" width="400" height="300">
-    <p>05/12/2026 - 09:30</p>
-    
+@section('conteudo')
+    <section class="secao estreita">
+        <div class="painel perfil">
+            <span class="avatar">{{ mb_substr(session('usuario_logado.nome'), 0, 1) }}</span>
+            <div>
+                <h1>Studio <span class="gradiente">SENAIFit</span></h1>
+                <p><strong>Nome do personal:</strong> {{ session('usuario_logado.nome') }}</p>
+                <h2 class="gradiente">Modalidades:</h2>
+                <ul>
+                    <li>Judô</li>
+                    <li>Musculação</li>
+                    <li>Jump</li>
+                </ul>
+            </div>
+        </div>
 
-<form method="POST" action="{{ route('logout.professor') }}">
-    @csrf
-    <button type="submit">Sair</button>
-</form>
+        <h2 class="painel titulo-painel">Agendamentos</h2>
+        <a class="btn" href="{{ route('mensalidade') }}">Conferir mensalidades</a>
 
-</body>
-</html>
+        <div class="painel lista">
+            <div class="item"><span class="avatar">M</span><div><small>25/11/2026 - 16:00</small><strong>Treino de Braço - Miguel R.</strong></div></div>
+            <div class="item"><span class="avatar">C</span><div><small>28/11/2026 - 14:00</small><strong>Treino de Perna - Claudia G.</strong></div></div>
+            <div class="item"><span class="avatar">M</span><div><small>05/12/2026 - 09:30</small><strong>Judô - Michael V.</strong></div></div>
+        </div>
+    </section>
+@endsection

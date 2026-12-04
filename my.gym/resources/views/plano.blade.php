@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/plano.css') }}">
-    <title>Document</title>
-</head>
-<body>
-    @foreach ($plano as $plano)
-        <h2>{{ $plano['tipo'] }}</h2>
-        <p>{{ $plano['preco'] }}</p>
-        <p>{{ $plano['inclui'] }}</p>
-    @endforeach
+@extends('layouts.app')
 
-</body>
-</html>
+@section('titulo', 'Planos - my.gym')
+
+@section('conteudo')
+    <section class="secao">
+        <h1 class="titulo">Nossos planos</h1>
+
+        <div class="planos">
+            @foreach ($planos as $plano)
+                <article class="plano" style="background-image: url('{{ asset('imagens/home/image ' . ($loop->iteration + 1) . '.png') }}')">
+                    <h2>Plano {{ ucfirst($plano['tipo']) }}</h2>
+                    <p>{{ $plano['inclui'] }}</p>
+                    <strong>{{ $plano['preco'] }}</strong>
+                    <a class="btn" href="{{ route('login.aluno') }}">Assinar</a>
+                </article>
+            @endforeach
+        </div>
+    </section>
+@endsection
